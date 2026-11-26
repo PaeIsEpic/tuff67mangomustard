@@ -505,7 +505,7 @@ local Templates = {
         Font = Enum.Font.Code,
         ToggleKeybind = Enum.KeyCode.RightControl,
 
-        ShowMobileButtons = false,
+        --// ShowMobileButtons: leave unset = shown on phones/tablets only, true = always, false = never
         MobileButtonsSide = "Left",
 
         UnlockMouseWhileOpen = true,
@@ -12466,7 +12466,32 @@ end
 --// Kitty themes: colours + decorations (ears, border, stickers, a moving figure) \\--
 --// Use: Library:AddKittyThemes(Groupbox) -> creates Options.ThemeDropdown + Toggles.ThemeToggle
 do
-local KittyThemeOrder = { "Cute", "Christmas", "Halloween", "Thanksgiving", "Valentine" }
+local KittyThemeOrder = { "Cute", "Auto (Season)", "Christmas", "Halloween", "Thanksgiving", "Valentine", "Easter", "Summer", "Galaxy", "Goth Cute" }
+
+--// Picks a theme from today's date (used by "Auto (Season)", the loading screen and Library:GetSeasonTheme())
+local function SeasonTheme()
+    local Month = tonumber(os.date("%m"))
+    local Day = tonumber(os.date("%d"))
+    if Month == 10 then
+        return "Halloween"
+    elseif Month == 11 then
+        return "Thanksgiving"
+    elseif Month == 12 then
+        return "Christmas"
+    elseif Month == 1 then
+        return "Galaxy"
+    elseif Month == 2 and Day <= 20 then
+        return "Valentine"
+    elseif Month == 3 or Month == 4 then
+        return "Easter"
+    elseif Month >= 6 and Month <= 8 then
+        return "Summer"
+    end
+    return "Cute"
+end
+function Library:GetSeasonTheme()
+    return SeasonTheme()
+end
 
 --// 8-bit sprites: one letter = one pixel, "." = empty. Colours come from each theme's palette.
 local SpriteRows = {
@@ -12879,6 +12904,276 @@ local SpriteRows = {
         ".AAA.",
         "..A..",
     },
+    --// Easter
+    Egg = {
+        "..AAAA..",
+        ".AAAAAA.",
+        ".ACAACA.",
+        "BBBBBBBB",
+        "AAAAAAAA",
+        "AACAACAA",
+        "BBBBBBBB",
+        ".AAAAAA.",
+        "..AAAA..",
+    },
+    ChickA = {
+        "....YYY...",
+        "...YYYYY..",
+        "...YYYKYO.",
+        "Y..YYYYY..",
+        "YYYYYYYY..",
+        "YYYYYYYY..",
+        ".YYYYYYY..",
+        "..YYYYY...",
+        "...O.O....",
+    },
+    ChickB = {
+        "....YYY...",
+        "...YYYYY..",
+        "...YYYKYO.",
+        "Y..YYYYY..",
+        "YYYYYYYY..",
+        "YYYYYYYY..",
+        ".YYYYYYY..",
+        "..YYYYY...",
+        "..O...O...",
+    },
+    Carrot = {
+        ".G.G..",
+        "..GG..",
+        ".OOOO.",
+        ".ODOO.",
+        ".OOOO.",
+        "..ODO.",
+        "..OOO.",
+        "..OO..",
+        "...O..",
+    },
+    --// Summer
+    Sun = {
+        ".....Y.....",
+        ".Y...Y...Y.",
+        "..Y.OOO.Y..",
+        "...OOOOO...",
+        "..OOOOOOO..",
+        "YYOOOOOOOYY",
+        "..OOOOOOO..",
+        "...OOOOO...",
+        "..Y.OOO.Y..",
+        ".Y...Y...Y.",
+        ".....Y.....",
+    },
+    Palm = {
+        "...GGG.GGG..",
+        ".GGGGGGGGGG.",
+        "GG..GGGGG.GG",
+        "G..G.CBC.G.G",
+        "...G..B..G..",
+        "......B.....",
+        "......B.....",
+        ".....B......",
+        ".....B......",
+        ".....B......",
+        "....BB......",
+        "..YYYYYY....",
+    },
+    Shell = {
+        "..PPPP..",
+        ".PWPWPP.",
+        "PWPWPWPP",
+        "PPWPWPPP",
+        ".PPPPPP.",
+        "..PPPP..",
+        "...PP...",
+    },
+    Starfish = {
+        "....O....",
+        "....O....",
+        "...OOO...",
+        "OOOOOOOOO",
+        ".OOOWOOO.",
+        "..OOOOO..",
+        "..OO.OO..",
+        ".OO...OO.",
+        ".O.....O.",
+    },
+    CrabA = {
+        "RR........RR",
+        "RR..W..W..RR",
+        ".R..K..K..R.",
+        ".RRRRRRRRRR.",
+        "..RRRRRRRR..",
+        "..RRRRRRRR..",
+        ".R.R....R.R.",
+        "R...R..R...R",
+    },
+    CrabB = {
+        "RR........RR",
+        "RR..W..W..RR",
+        ".R..K..K..R.",
+        ".RRRRRRRRRR.",
+        "..RRRRRRRR..",
+        "..RRRRRRRR..",
+        "..R.R..R.R..",
+        ".R..R..R..R.",
+    },
+    FishA = {
+        "....BBBB....",
+        "Y..BBBBBBB..",
+        "YYBBBBBBKBB.",
+        "YYYBBWWBBBBB",
+        "YYBBBBBBBBB.",
+        "Y..BBBBBBB..",
+        "....BBBB....",
+    },
+    FishB = {
+        "....BBBB....",
+        ".Y.BBBBBBB..",
+        ".YBBBBBBKBB.",
+        "YYYBBWWBBBBB",
+        ".YBBBBBBBBB.",
+        ".Y.BBBBBBB..",
+        "....BBBB....",
+    },
+    --// Galaxy
+    UfoA = {
+        "....GGGG....",
+        "...GGGGGG...",
+        ".SSSSSSSSSS.",
+        "SLSSLSSLSSLS",
+        ".SSSSSSSSSS.",
+        "...S....S...",
+    },
+    UfoB = {
+        "....GGGG....",
+        "...GGGGGG...",
+        ".SSSSSSSSSS.",
+        "SSLSSLSSLSSL",
+        ".SSSSSSSSSS.",
+        "...S....S...",
+    },
+    Planet = {
+        "....PPPP....",
+        "..PPLLPPPP..",
+        ".PPLLPPPPPP.",
+        "RRRPPPPPPRRR",
+        ".RRRRRRRRRR.",
+        ".PPPPPPPPPP.",
+        "..PPPPPPPP..",
+        "....PPPP....",
+    },
+    Moon = {
+        "..YYYY..",
+        ".YYY....",
+        "YYY.....",
+        "YYD.....",
+        "YYY.....",
+        "YYYY....",
+        ".YYYYYY.",
+        "..YYYY..",
+    },
+    Rocket = {
+        "...R...",
+        "..RRR..",
+        "..WWW..",
+        ".WWBWW.",
+        ".WBBBW.",
+        ".WWBWW.",
+        ".WWWWW.",
+        ".WWWWW.",
+        "RWWWWWR",
+        "RR.W.RR",
+        "..OYO..",
+        "...O...",
+    },
+    AstronautA = {
+        "...WWWW...",
+        "..WWWWWW..",
+        "..WVVVVW..",
+        "..WVVVVW..",
+        "..WWWWWW..",
+        ".RWWWWWWW.",
+        ".RWWWWWWW.",
+        "..WWWWWW..",
+        "..WWWWWW..",
+        "..WW..WW..",
+        "..WW..WW..",
+        ".KKK..KKK.",
+    },
+    AstronautB = {
+        "...WWWW...",
+        "..WWWWWW..",
+        "..WVVVVW..",
+        "..WVVVVW..",
+        "..WWWWWW..",
+        ".RWWWWWWW.",
+        ".RWWWWWWW.",
+        "..WWWWWW..",
+        "..WWWWWW..",
+        "...WW.WW..",
+        "..WW...WW.",
+        ".KK....KK.",
+    },
+    --// Goth Cute
+    Skull = {
+        "..WWWW..",
+        ".WWWWWW.",
+        "WWWWWWWW",
+        "WKKWWKKW",
+        "WKKWWKKW",
+        "WWWKKWWW",
+        ".WWWWWW.",
+        ".W.WW.W.",
+    },
+    --// Pixel pet
+    PetSit = {
+        "K.......K..",
+        "KK.....KK..",
+        "KPKKKKKPK..",
+        "KKKKKKKKK..",
+        "KKWKKKWKK..",
+        "KKKKPKKKK..",
+        ".KKKKKKK...",
+        ".KKKKKKK..K",
+        "KKKKKKKKK.K",
+        "KKKKKKKKKK.",
+        ".KK.K.KK...",
+    },
+    PetBlink = {
+        "K.......K..",
+        "KK.....KK..",
+        "KPKKKKKPK..",
+        "KKKKKKKKK..",
+        "KKKKKKKKK..",
+        "KKKKPKKKK..",
+        ".KKKKKKK...",
+        ".KKKKKKK..K",
+        "KKKKKKKKK.K",
+        "KKKKKKKKKK.",
+        ".KK.K.KK...",
+    },
+    PetSleep = {
+        "..K.K.........",
+        ".KKKKKKKKKK...",
+        "KKKKKKKKKKKK..",
+        "KKKKKKKKKKKKK.",
+        "KKKKKKKKKKKKKK",
+        "KKKKKKKKKKKKK.",
+        ".KKKKKKKKKKK..",
+    },
+    Bowl = {
+        ".FFFFFF.",
+        "BBBBBBBB",
+        ".BBBBBB.",
+        "..BBBB..",
+    },
+    Crown = {
+        "Y..Y..Y",
+        "YY.Y.YY",
+        "YYYYYYY",
+        "YRYBYRY",
+        "YYYYYYY",
+    },
 }
 
 --// Turns a whole sprite see-through (used for fading sprites in and out)
@@ -13058,6 +13353,128 @@ local KittyThemes = {
             { Kind = "sparkle", Count = 12, Color = {255,190,215} },
         },
         Star = {255,200,225},
+    },
+    Easter = {
+        Colors = { Background={36,32,50}, Main={50,45,68}, Accent={160,230,170}, Outline={120,110,160}, Font={250,248,255},
+            Base={{0,90,70,120},{0.5,50,60,70},{1,36,32,50}}, Shine={Speed=0.35,Rot=18,Colors={{0,160,230,170},{0.33,255,190,220},{0.66,255,235,140},{1,160,230,170}}} },
+        Border = {{0,160,230,170},{0.33,255,190,220},{0.66,255,235,140},{1,200,170,255}},
+        Toppers = {
+            { Sprite = "Egg", Palette = { A={255,190,220}, B={160,230,170}, C={255,255,255} }, Side = "left", Px = 3, Anim = "bob" },
+            { Sprite = "ChickA", Palette = { Y={255,225,90}, O={255,150,40}, K={40,30,20} }, Side = "right", Px = 3, Anim = "pulse" },
+        },
+        Corners = {
+            { Sprite = "Egg", Palette = { A={200,170,255}, B={255,235,140}, C={255,255,255} } },
+            { Sprite = "Carrot", Palette = { G={80,170,80}, O={250,140,50}, D={200,100,30} } },
+        },
+        Sides = {
+            { Sprite = "Egg", Palette = { A={160,230,170}, B={255,190,220}, C={255,255,255} } },
+            { Sprite = "Carrot", Palette = { G={80,170,80}, O={250,140,50}, D={200,100,30} } },
+        },
+        Ground = {
+            { Sprite = "Egg", Palette = { A={255,190,220}, B={255,255,255}, C={160,230,170} } },
+            { Sprite = "Egg", Palette = { A={255,235,140}, B={200,170,255}, C={255,255,255} } },
+            { Sprite = "Carrot", Palette = { G={80,170,80}, O={250,140,50}, D={200,100,30} } },
+        },
+        Walker = { Frames = {"ChickA","ChickB"}, Palette = { Y={255,225,90}, O={255,150,40}, K={40,30,20} }, Mode = "walk", Mirror = true },
+        GroundWalker = { Frames = {"BunnyA","BunnyB"}, Palette = { W={250,248,255}, P={255,170,210}, K={50,40,60} }, Hop = true },
+        Bunting = { {160,230,170}, {255,190,220}, {255,235,140}, {200,170,255} },
+        Particles = {
+            { Kind = "petal", Count = 16, Color = {255,200,225} },
+            { Kind = "sparkle", Count = 12, Color = {255,240,170} },
+            { Kind = "heart", Count = 6, Palette = { R={200,170,255}, W={255,255,255} }, Px = 1 },
+        },
+        Star = {255,240,180},
+    },
+    Summer = {
+        Colors = { Background={10,34,48}, Main={16,48,66}, Accent={255,200,70}, Outline={40,150,170}, Font={240,252,255},
+            Base={{0,20,110,140},{0.5,12,60,80},{1,10,34,48}}, Shine={Speed=0.45,Rot=22,Colors={{0,255,200,70},{0.5,60,220,230},{1,255,120,100}}} },
+        Border = {{0,255,200,70},{0.5,60,220,230},{1,255,120,100}},
+        Toppers = {
+            { Sprite = "Sun", Palette = { Y={255,230,90}, O={255,170,40} }, Side = "left", Px = 3, Anim = "pulse" },
+            { Sprite = "Palm", Palette = { G={60,180,90}, B={140,90,50}, C={110,70,40}, Y={240,215,150} }, Side = "right", Px = 3, Anim = "bob" },
+        },
+        Corners = {
+            { Sprite = "Shell", Palette = { P={255,160,170}, W={255,230,225} } },
+            { Sprite = "Starfish", Palette = { O={255,140,90}, W={255,220,190} } },
+        },
+        Sides = {
+            { Sprite = "Starfish", Palette = { O={255,200,80}, W={255,240,200} } },
+            { Sprite = "Shell", Palette = { P={200,230,255}, W={255,255,255} } },
+        },
+        Ground = {
+            { Sprite = "Shell", Palette = { P={255,160,170}, W={255,230,225} } },
+            { Sprite = "Starfish", Palette = { O={255,140,90}, W={255,220,190} } },
+            { Sprite = "Shell", Palette = { P={200,230,255}, W={255,255,255} } },
+        },
+        Walker = { Frames = {"CrabA","CrabB"}, Palette = { R={240,80,60}, W={255,255,255}, K={20,20,20} }, Mode = "walk", Mirror = true },
+        GroundWalker = { Frames = {"FishA","FishB"}, Palette = { B={70,170,255}, Y={255,210,80}, K={10,20,40}, W={200,240,255} }, Float = true },
+        Bunting = { {255,120,100}, {60,220,230}, {255,220,90} },
+        Particles = {
+            { Kind = "bubble", Count = 18, Color = {170,235,255} },
+            { Kind = "sparkle", Count = 10, Color = {255,230,120} },
+            { Kind = "petal", Count = 8, Color = {255,150,130} },
+        },
+        Star = {255,240,170},
+    },
+    Galaxy = {
+        Colors = { Background={8,6,20}, Main={16,12,36}, Accent={140,110,255}, Outline={60,50,130}, Font={235,232,255},
+            Base={{0,40,20,90},{0.5,15,10,45},{1,8,6,20}}, Shine={Speed=0.5,Rot=26,Colors={{0,140,110,255},{0.33,60,220,255},{0.66,255,110,220},{1,140,110,255}}} },
+        Border = {{0,140,110,255},{0.33,60,220,255},{0.66,255,110,220},{1,140,110,255}},
+        Toppers = {
+            { Sprite = "Planet", Palette = { P={150,110,255}, L={210,190,255}, R={255,200,120} }, Side = "left", Px = 3, Anim = "pulse" },
+            { Sprite = "Rocket", Palette = { W={235,235,245}, R={230,60,80}, B={80,180,255}, O={255,140,40}, Y={255,230,90} }, Side = "right", Px = 3, Anim = "bob" },
+        },
+        Corners = {
+            { Sprite = "Moon", Palette = { Y={255,240,180}, D={210,190,130} } },
+            { Sprite = "Planet", Palette = { P={80,200,255}, L={200,240,255}, R={255,150,220} } },
+        },
+        Sides = {
+            { Sprite = "Planet", Palette = { P={255,130,200}, L={255,210,235}, R={150,110,255} } },
+            { Sprite = "Moon", Palette = { Y={255,240,180}, D={210,190,130} } },
+        },
+        Ground = {
+            { Sprite = "Rocket", Palette = { W={235,235,245}, R={230,60,80}, B={80,180,255}, O={255,140,40}, Y={255,230,90} } },
+            { Sprite = "Moon", Palette = { Y={255,240,180}, D={210,190,130} } },
+            { Sprite = "Planet", Palette = { P={150,110,255}, L={210,190,255}, R={255,200,120} } },
+        },
+        Walker = { Frames = {"UfoA","UfoB"}, Palette = { G={120,240,255}, S={190,195,215}, L={255,230,90} }, Mode = "fly" },
+        GroundWalker = { Frames = {"AstronautA","AstronautB"}, Palette = { W={240,240,250}, V={90,200,255}, K={60,60,80}, R={230,60,80} } },
+        Particles = {
+            { Kind = "snow", Count = 26, Color = {230,230,255} },
+            { Kind = "sparkle", Count = 16, Color = {150,220,255} },
+            { Kind = "flake", Count = 6, Color = {255,180,240} },
+        },
+        Star = {200,220,255},
+    },
+    ["Goth Cute"] = {
+        Colors = { Background={14,10,18}, Main={26,18,32}, Accent={200,120,255}, Outline={80,50,100}, Font={245,235,255},
+            Base={{0,60,20,80},{0.5,30,12,40},{1,14,10,18}}, Shine={Speed=0.45,Rot=22,Colors={{0,200,120,255},{0.5,255,90,190},{1,200,120,255}}} },
+        Border = {{0,200,120,255},{0.5,255,90,190},{1,255,255,255}},
+        Ears = { O={8,6,10}, A={24,18,28}, H={60,45,70}, I={200,120,255}, D={150,70,210}, F={255,170,230} },
+        EarItem = { Sprite = "Skull", Palette = { W={250,245,255}, K={30,20,35} } },
+        Corners = {
+            { Sprite = "Skull", Palette = { W={250,245,255}, K={60,20,70} } },
+            { Sprite = "Heart", Palette = { R={40,25,50}, W={255,90,190} } },
+        },
+        Sides = {
+            { Sprite = "Bow", Palette = { P={200,120,255}, W={240,220,255}, D={120,60,170} } },
+            { Sprite = "Skull", Palette = { W={250,245,255}, K={30,20,35} } },
+        },
+        Ground = {
+            { Sprite = "Skull", Palette = { W={250,245,255}, K={30,20,35} } },
+            { Sprite = "Heart", Palette = { R={255,90,190}, W={255,220,240} } },
+            { Sprite = "Bow", Palette = { P={30,20,40}, W={200,120,255}, D={255,90,190} } },
+        },
+        Walker = { Frames = {"KittyA","KittyB"}, Palette = { K={20,14,24}, W={255,90,190}, P={200,120,255} }, Mode = "walk", Mirror = true },
+        GroundWalker = { Frames = {"BatA","BatB"}, Palette = { K={40,20,55}, R={255,90,190} }, Float = true },
+        Bunting = { {30,20,40}, {200,120,255}, {255,90,190} },
+        Webs = true,
+        Particles = {
+            { Kind = "sparkle", Count = 14, Color = {210,150,255} },
+            { Kind = "heart", Count = 8, Palette = { R={255,90,190}, W={255,220,240} }, Px = 1 },
+            { Kind = "petal", Count = 10, Color = {120,60,170} },
+        },
+        Star = {230,190,255},
     },
 }
 --// Colours go into the normal theme table (not ThemeOrder, so the regular selector stays as it was)
@@ -13330,6 +13747,22 @@ local function BuildKittyDecor(Def)
                 Obj.Parent = Root
             elseif Spec.Kind == "flake" then
                 Obj = BuildSprite(Root, SpriteRows.Sparkle, { W = Spec.Color }, Px, false, 3)
+            elseif Spec.Kind == "bubble" then
+                --// hollow rising bubbles
+                Obj = Instance.new("Frame")
+                local Size = math.random(5, 9)
+                Obj.Size = UDim2.fromOffset(Size, Size)
+                Obj.BackgroundTransparency = 1
+                Obj.BorderSizePixel = 0
+                Obj.ZIndex = 3
+                Obj.Parent = Root
+                local Round = Instance.new("UICorner")
+                Round.CornerRadius = UDim.new(1, 0)
+                Round.Parent = Obj
+                local Ring = Instance.new("UIStroke")
+                Ring.Color = KittyRGB(Spec.Color)
+                Ring.Transparency = 0.25
+                Ring.Parent = Obj
             end
             Obj.AnchorPoint = Vector2.new(0.5, 0.5)
             local Kind = Spec.Kind
@@ -13661,12 +14094,12 @@ end
 
 --// Mini decorations for draggable labels / buttons (the watermark etc.).
 --// Drawn as an overlay that follows the element, so auto-sized labels don't get stretched.
-local function BuildMiniDecor(Def, Target)
+local function BuildMiniDecor(Def, Target, ZIndex)
     local Root = Instance.new("Frame")
     Root.Name = "ThemeMiniDecor"
     Root.BackgroundTransparency = 1
     Root.BorderSizePixel = 0
-    Root.ZIndex = (Target.ZIndex or 10) + 1
+    Root.ZIndex = ZIndex or ((Target.ZIndex or 10) + 1)
     Root.Parent = ScreenGui
 
     --// gradient border + faint aura
@@ -13822,8 +14255,12 @@ local function BuildMiniDecor(Def, Target)
     return { Root = Root, Connection = Connection }
 end
 
+--// The theme that's currently switched on (nil when Themes is off). Notifications read this.
+local CurrentDecorDef = nil
+
 --// Keeps a mini decor on every draggable label / button while a theme is on (new ones get it too)
 local function StartMiniDecors(Def)
+    CurrentDecorDef = Def
     local Minis = {}
     local function Sync()
         for _, Element in Library.DraggableElements do
@@ -13845,6 +14282,7 @@ local function StartMiniDecors(Def)
     end)
 
     return function()
+        CurrentDecorDef = nil
         Watcher:Disconnect()
         for _, Mini in Minis do
             Mini.Connection:Disconnect()
@@ -13905,6 +14343,7 @@ Library:OnUnload(function()
     end
 end)
 
+do --// profile, music, notifications, intro, pet, dashboard
 --// ===== Profile box + music player (Groupbox:AddProfileBox / Groupbox:AddMusic) ===== \\--
 local ElementFuncs = BaseGroupbox.__index
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -14725,6 +15164,876 @@ function ElementFuncs:AddMusic(Info)
     return RegisterElement(Groupbox, Music)
 end
 
+--// ===== Themed notifications ===== \\--
+do
+    local OriginalNotify = Library.Notify
+    function Library:Notify(...)
+        local Data = OriginalNotify(self, ...)
+        local Def = CurrentDecorDef
+        if Def and typeof(Data) == "table" and Data.Holder then
+            local Ok, Mini = pcall(BuildMiniDecor, Def, Data.Holder, 2000)
+            --// a theme badge stuck on the top-left corner of the notification
+            local Badge = Def.Corners and Def.Corners[1]
+            if Ok and Mini and Badge and Badge.Sprite then
+                local Sprite = BuildSprite(Mini.Root, SpriteRows[Badge.Sprite], Badge.Palette, 2, false, 2003)
+                Sprite.AnchorPoint = Vector2.new(0.5, 0.5)
+                Sprite.Position = UDim2.fromOffset(2, 2)
+            end
+        end
+        return Data
+    end
+end
+
+--// ===== Animated loading screen ===== \\--
+do
+    local IntroFlag = "Obsidian/intro_off.txt"
+    local function IntroFileExists()
+        local Ok, Exists = pcall(function()
+            return isfile and isfile(IntroFlag)
+        end)
+        return Ok and Exists == true
+    end
+    Library.IntroEnabled = not IntroFileExists()
+
+    function Library:SetIntroEnabled(Enabled)
+        Library.IntroEnabled = Enabled == true
+        pcall(function()
+            if Library.IntroEnabled then
+                if delfile and isfile and isfile(IntroFlag) then
+                    delfile(IntroFlag)
+                end
+            elseif writefile then
+                if makefolder and isfolder and not isfolder("Obsidian") then
+                    makefolder("Obsidian")
+                end
+                writefile(IntroFlag, "off")
+            end
+        end)
+    end
+
+    function ElementFuncs:AddIntroToggle(Info)
+        Info = Info or {}
+        return self:AddToggle("IntroToggle", {
+            Text = Info.Text or "Loading Screen",
+            Default = Library.IntroEnabled,
+            Callback = function(Value)
+                Library:SetIntroEnabled(Value)
+            end,
+        })
+    end
+
+    --// Plays the intro and waits until it's finished (or clicked away)
+    function Library:PlayIntro(Info)
+        Info = Info or {}
+        local Def = KittyThemes[SeasonTheme()] or KittyThemes.Cute
+        local Colors = Def.Colors
+        local State = { Done = false, Start = os.clock(), Duration = Info.Duration or 3.4 }
+
+        local Gui = Instance.new("ScreenGui")
+        Gui.Name = "ObsidianIntro"
+        Gui.DisplayOrder = 1001
+        Gui.IgnoreGuiInset = true
+        Gui.ResetOnSpawn = false
+        ParentUI(Gui)
+
+        local Backdrop = Instance.new("TextButton")
+        Backdrop.AutoButtonColor = false
+        Backdrop.Text = ""
+        Backdrop.BackgroundColor3 = Color3.new(0, 0, 0)
+        Backdrop.BackgroundTransparency = 1
+        Backdrop.BorderSizePixel = 0
+        Backdrop.Size = UDim2.fromScale(1, 1)
+        Backdrop.Parent = Gui
+        TweenService:Create(Backdrop, TweenInfo.new(0.4), { BackgroundTransparency = 0.35 }):Play()
+        Backdrop.MouseButton1Click:Connect(function()
+            State.Done = true
+        end)
+
+        --// the card
+        local Card = Instance.new("CanvasGroup")
+        Card.AnchorPoint = Vector2.new(0.5, 0.5)
+        Card.Position = UDim2.fromScale(0.5, 0.5)
+        Card.Size = UDim2.fromOffset(400, 220)
+        Card.BackgroundColor3 = KittyRGB(Colors.Background)
+        Card.BorderSizePixel = 0
+        Card.Parent = Gui
+        local CardCorner = Instance.new("UICorner")
+        CardCorner.CornerRadius = UDim.new(0, 12)
+        CardCorner.Parent = Card
+        local CardScale = Instance.new("UIScale")
+        CardScale.Scale = 0.6
+        CardScale.Parent = Card
+        TweenService:Create(CardScale, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+
+        --// glowing border ring (outside the CanvasGroup so it isn't clipped)
+        local Ring = Instance.new("Frame")
+        Ring.AnchorPoint = Vector2.new(0.5, 0.5)
+        Ring.BackgroundTransparency = 1
+        Ring.Position = UDim2.fromScale(0.5, 0.5)
+        Ring.Size = UDim2.fromOffset(400, 220)
+        Ring.Parent = Gui
+        local RingCorner = Instance.new("UICorner")
+        RingCorner.CornerRadius = UDim.new(0, 12)
+        RingCorner.Parent = Ring
+        local RingScale = Instance.new("UIScale")
+        RingScale.Scale = 0.6
+        RingScale.Parent = Ring
+        TweenService:Create(RingScale, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+        local RingStroke = Instance.new("UIStroke")
+        RingStroke.Thickness = 3
+        RingStroke.Color = Color3.new(1, 1, 1)
+        RingStroke.Parent = Ring
+        local RingGradient = Instance.new("UIGradient")
+        RingGradient.Color = ThemeSequence(Def.Border)
+        RingGradient.Parent = RingStroke
+
+        local function Text(Props)
+            local Label = Instance.new("TextLabel")
+            Label.BackgroundTransparency = 1
+            Label.FontFace = Library.Scheme.Font
+            Label.RichText = true
+            Label.TextColor3 = KittyRGB(Colors.Font)
+            for Key, Value in Props do
+                Label[Key] = Value
+            end
+            Label.Parent = Card
+            return Label
+        end
+
+        local Hour = tonumber(os.date("%H"))
+        local Part = (Hour >= 5 and Hour < 12) and "Morning" or (Hour >= 12 and Hour < 17) and "Afternoon" or (Hour >= 17 and Hour < 21) and "Evening" or "Night"
+        Text({ Position = UDim2.fromOffset(0, 26), Size = UDim2.new(1, 0, 0, 30), TextSize = 26, Text = "<b>" .. tostring(Info.Title or "Loading") .. "</b>" })
+        Text({ Position = UDim2.fromOffset(0, 60), Size = UDim2.new(1, 0, 0, 18), TextSize = 15, TextTransparency = 0.2,
+            Text = "Good " .. Part .. ", " .. Players.LocalPlayer.DisplayName })
+        local Status = Text({ Position = UDim2.fromOffset(50, 166), Size = UDim2.new(1, -150, 0, 16), TextSize = 13, TextTransparency = 0.25, TextXAlignment = Enum.TextXAlignment.Left })
+        local Percent = Text({ AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -50, 0, 166), Size = UDim2.fromOffset(60, 16), TextSize = 13, TextXAlignment = Enum.TextXAlignment.Right })
+        Text({ Position = UDim2.fromOffset(0, 194), Size = UDim2.new(1, 0, 0, 14), TextSize = 12, TextTransparency = 0.55, Text = "click anywhere to skip" })
+
+        --// progress bar with the theme's creature running along it
+        local Bar = Instance.new("Frame")
+        Bar.BackgroundColor3 = KittyRGB(Colors.Main)
+        Bar.BorderSizePixel = 0
+        Bar.Position = UDim2.fromOffset(50, 148)
+        Bar.Size = UDim2.new(1, -100, 0, 10)
+        Bar.Parent = Card
+        local BarCorner = Instance.new("UICorner")
+        BarCorner.CornerRadius = UDim.new(1, 0)
+        BarCorner.Parent = Bar
+        local Fill = Instance.new("Frame")
+        Fill.BackgroundColor3 = Color3.new(1, 1, 1)
+        Fill.BorderSizePixel = 0
+        Fill.Size = UDim2.fromScale(0, 1)
+        Fill.Parent = Bar
+        local FillCorner = Instance.new("UICorner")
+        FillCorner.CornerRadius = UDim.new(1, 0)
+        FillCorner.Parent = Fill
+        local FillGradient = Instance.new("UIGradient")
+        FillGradient.Color = ThemeSequence(Def.Border)
+        FillGradient.Parent = Fill
+
+        local Runner, ShowRunner, RunnerFrames = BuildAnimated(Card, Def.Walker.Frames, Def.Walker.Palette, 3, false, 5)
+        Runner.AnchorPoint = Vector2.new(0.5, 1)
+
+        --// corner stickers on the card
+        for Index, Corner in ipairs(Def.Corners or {}) do
+            if Corner.Sprite then
+                local Sticker = BuildSprite(Card, SpriteRows[Corner.Sprite], Corner.Palette, 3, false, 4)
+                Sticker.AnchorPoint = Vector2.new(Index == 1 and 0 or 1, 1)
+                Sticker.Position = Index == 1 and UDim2.new(0, 10, 1, -8) or UDim2.new(1, -10, 1, -8)
+            end
+        end
+
+        --// the theme's particles falling / rising over the whole screen
+        local Bits = {}
+        local Spec = Def.Particles and Def.Particles[1]
+        for _ = 1, 40 do
+            local Bit = Instance.new("Frame")
+            local Size = math.random(2, 4)
+            Bit.AnchorPoint = Vector2.new(0.5, 0.5)
+            Bit.Size = UDim2.fromOffset(Size, Size)
+            Bit.BorderSizePixel = 0
+            Bit.BackgroundColor3 = Spec and Spec.Color and KittyRGB(Spec.Color) or KittyRGB(Def.Star or {255, 255, 255})
+            Bit.Parent = Gui
+            table.insert(Bits, { Bit, math.random(), 0.08 + math.random() * 0.12, math.random() })
+        end
+        local Falls = Spec and (Spec.Kind == "snow" or Spec.Kind == "leaf" or Spec.Kind == "petal" or Spec.Kind == "flake")
+
+        local Steps = { "Waking up the kitty...", "Painting pixels...", "Loading themes...", "Fluffing the ears...", "Almost ready..." }
+        local Connection = RunService.Heartbeat:Connect(function()
+            local T = os.clock() - State.Start
+            local Progress = math.clamp(T / State.Duration, 0, 1)
+            local Eased = 1 - (1 - Progress) ^ 2
+            Fill.Size = UDim2.fromScale(Eased, 1)
+            Percent.Text = "<b>" .. math.floor(Eased * 100) .. "%</b>"
+            Status.Text = Steps[math.min(#Steps, math.floor(Progress * #Steps) + 1)]
+            Runner.Position = UDim2.new(0, 50 + 300 * Eased, 0, 146 - ((math.floor(T / 0.12) % 2 == 0) and 0 or 3))
+            ShowRunner(math.floor(T / 0.12) % RunnerFrames + 1, false)
+            RingGradient.Rotation = (T * 90) % 360
+            FillGradient.Offset = Vector2.new(math.sin(T * 2) * 0.2, 0)
+            for _, B in Bits do
+                local P = (T * B[3] + B[2]) % 1
+                B[1].Position = UDim2.fromScale(B[4] + math.sin(T + B[2] * 6) * 0.02, Falls and P or (1 - P))
+            end
+            if Progress >= 1 then
+                State.Done = true
+            end
+        end)
+
+        while not State.Done do
+            task.wait()
+        end
+        Connection:Disconnect()
+
+        --// fade everything out
+        TweenService:Create(Card, TweenInfo.new(0.3), { GroupTransparency = 1 }):Play()
+        TweenService:Create(CardScale, TweenInfo.new(0.3), { Scale = 1.08 }):Play()
+        TweenService:Create(RingStroke, TweenInfo.new(0.3), { Transparency = 1 }):Play()
+        TweenService:Create(Backdrop, TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play()
+        for _, B in Bits do
+            TweenService:Create(B[1], TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play()
+        end
+        task.wait(0.32)
+        Gui:Destroy()
+    end
+end
+
+--// ===== Pixel pet ===== \\--
+do
+    local Pet = {
+        File = "Obsidian/pet.json",
+        Data = { Name = "Mochi", Color = "Black", XP = 0, Hunger = 80, Happy = 80, Enabled = true },
+        Palettes = {
+            Black = { K = {30, 26, 36}, W = {255, 255, 255}, P = {255, 150, 200} },
+            White = { K = {245, 242, 250}, W = {40, 30, 50}, P = {255, 150, 200} },
+            Orange = { K = {240, 150, 60}, W = {40, 30, 20}, P = {255, 180, 190} },
+            Gray = { K = {140, 140, 155}, W = {255, 255, 255}, P = {255, 160, 200} },
+            Pink = { K = {255, 170, 215}, W = {60, 20, 50}, P = {230, 60, 120} },
+        },
+        Lines = { "meow!", "purr~", "nya~", "<3", "mrrp?", "hehe" },
+    }
+    Library.Pet = Pet
+
+    pcall(function()
+        if isfile and readfile and isfile(Pet.File) then
+            local Saved = game:GetService("HttpService"):JSONDecode(readfile(Pet.File))
+            for Key, Value in Saved do
+                Pet.Data[Key] = Value
+            end
+        end
+    end)
+
+    function Pet.Save()
+        pcall(function()
+            if writefile then
+                if makefolder and isfolder and not isfolder("Obsidian") then
+                    makefolder("Obsidian")
+                end
+                writefile(Pet.File, game:GetService("HttpService"):JSONEncode(Pet.Data))
+            end
+        end)
+    end
+
+    function Pet.Level()
+        return math.floor((Pet.Data.XP or 0) / 25) + 1
+    end
+
+    function Pet.Despawn()
+        if Pet.Connection then
+            Pet.Connection:Disconnect()
+            Pet.Connection = nil
+        end
+        if Pet.InputConnection then
+            Pet.InputConnection:Disconnect()
+            Pet.InputConnection = nil
+        end
+        if Pet.Gui then
+            Pet.Gui:Destroy()
+            Pet.Gui = nil
+        end
+    end
+
+    function Pet.Bubble(Text, Duration)
+        if not Pet.BubbleLabel then
+            return
+        end
+        Pet.BubbleLabel.Text = Text
+        Pet.BubbleLabel.Visible = true
+        Pet.BubbleUntil = os.clock() + (Duration or 1.6)
+    end
+
+    --// builds the sprites in the current colour (called again when the colour changes)
+    function Pet.BuildSprites()
+        local Mover = Pet.Mover
+        for _, Child in Mover:GetChildren() do
+            Child:Destroy()
+        end
+        local Palette = Pet.Palettes[Pet.Data.Color] or Pet.Palettes.Black
+        Pet.Sit, Pet.ShowSit = BuildAnimated(Mover, { "PetSit", "PetBlink" }, Palette, 3, true, 52)
+        Pet.Walk, Pet.ShowWalk = BuildAnimated(Mover, { "KittyA", "KittyB" }, Palette, 2, true, 52)
+        Pet.Sleep = BuildSprite(Mover, SpriteRows.PetSleep, Palette, 3, false, 52)
+        for _, Sprite in { Pet.Sit, Pet.Walk, Pet.Sleep } do
+            Sprite.AnchorPoint = Vector2.new(0.5, 1)
+            Sprite.Position = UDim2.fromScale(0.5, 1)
+        end
+
+        --// hats unlocked by level: bow at Lv 3, crown at Lv 6
+        local Level = Pet.Level()
+        if Level >= 6 then
+            Pet.Hat = BuildSprite(Pet.Sit, SpriteRows.Crown, { Y = {255, 210, 70}, R = {230, 50, 80}, B = {80, 170, 255} }, 2, false, 53)
+        elseif Level >= 3 then
+            Pet.Hat = BuildSprite(Pet.Sit, SpriteRows.Bow, { P = {255, 120, 190}, W = {255, 230, 245}, D = {200, 60, 140} }, 2, false, 53)
+        else
+            Pet.Hat = nil
+        end
+        if Pet.Hat then
+            Pet.Hat.AnchorPoint = Vector2.new(0.5, 1)
+            Pet.Hat.Position = UDim2.new(0, 12, 0, 6)
+        end
+
+        Pet.Bowl = BuildSprite(Mover, SpriteRows.Bowl, { F = {200, 130, 80}, B = {120, 170, 255} }, 2, false, 52)
+        Pet.Bowl.AnchorPoint = Vector2.new(0, 1)
+        Pet.Bowl.Position = UDim2.new(1, 4, 1, 0)
+        Pet.Bowl.Visible = false
+    end
+
+    function Pet.Spawn()
+        Pet.Despawn()
+        local Gui = Instance.new("Frame")
+        Gui.Name = "PixelPet"
+        Gui.BackgroundTransparency = 1
+        Gui.Size = UDim2.fromScale(1, 1)
+        Gui.ZIndex = 50
+        Gui.Parent = ScreenGui
+        Pet.Gui = Gui
+
+        --// the area the pet lives in (drag it anywhere)
+        local Home = Instance.new("TextButton")
+        Home.AutoButtonColor = false
+        Home.Text = ""
+        Home.BackgroundTransparency = 1
+        Home.Position = UDim2.new(0, 20, 1, -120)
+        Home.Size = UDim2.fromOffset(170, 90)
+        Home.ZIndex = 50
+        Home.Parent = Gui
+        Library:MakeDraggable(Home, Home, true)
+        Pet.Home = Home
+
+        local Mover = Instance.new("Frame")
+        Mover.AnchorPoint = Vector2.new(0.5, 1)
+        Mover.BackgroundTransparency = 1
+        Mover.Size = UDim2.fromOffset(33, 33)
+        Mover.Position = UDim2.new(0, 70, 1, -16)
+        Mover.ZIndex = 51
+        Mover.Parent = Home
+        Pet.Mover = Mover
+
+        local Tag = Instance.new("TextLabel")
+        Tag.AnchorPoint = Vector2.new(0.5, 0)
+        Tag.BackgroundTransparency = 1
+        Tag.FontFace = Library.Scheme.Font
+        Tag.Position = UDim2.new(0.5, 0, 1, 1)
+        Tag.Size = UDim2.fromOffset(120, 14)
+        Tag.TextSize = 12
+        Tag.TextColor3 = Color3.new(1, 1, 1)
+        Tag.TextStrokeTransparency = 0.4
+        Tag.ZIndex = 53
+        Tag.Parent = Mover
+        Pet.Tag = Tag
+
+        local Bubble = Instance.new("TextLabel")
+        Bubble.AnchorPoint = Vector2.new(0.5, 1)
+        Bubble.AutomaticSize = Enum.AutomaticSize.XY
+        Bubble.BackgroundColor3 = Color3.fromRGB(255, 250, 253)
+        Bubble.FontFace = Library.Scheme.Font
+        Bubble.Position = UDim2.new(0.5, 0, 0, -10)
+        Bubble.Size = UDim2.fromOffset(0, 0)
+        Bubble.TextSize = 13
+        Bubble.TextColor3 = Color3.fromRGB(60, 30, 60)
+        Bubble.Visible = false
+        Bubble.ZIndex = 54
+        Bubble.Parent = Mover
+        local BubbleCorner = Instance.new("UICorner")
+        BubbleCorner.CornerRadius = UDim.new(0, 6)
+        BubbleCorner.Parent = Bubble
+        local BubblePad = Instance.new("UIPadding")
+        BubblePad.PaddingLeft = UDim.new(0, 6)
+        BubblePad.PaddingRight = UDim.new(0, 6)
+        BubblePad.PaddingTop = UDim.new(0, 3)
+        BubblePad.PaddingBottom = UDim.new(0, 3)
+        BubblePad.Parent = Bubble
+        Pet.BubbleLabel = Bubble
+
+        --// hearts that float up when you pet it
+        Pet.Hearts = {}
+        for Index = 1, 6 do
+            local Heart = BuildSprite(Home, SpriteRows.Heart, { R = {255, 110, 170}, W = {255, 230, 240} }, 2, false, 55)
+            Heart.AnchorPoint = Vector2.new(0.5, 0.5)
+            Heart.Visible = false
+            Pet.Hearts[Index] = { Heart, -10, 0 }
+        end
+
+        Pet.BuildSprites()
+
+        Pet.State = "sit"
+        Pet.StateUntil = os.clock() + 3
+        Pet.X = 70
+        Pet.TargetX = 70
+        Pet.LastInput = os.clock()
+        Pet.LastTick = os.clock()
+        Pet.NextBlink = os.clock() + 2
+        Pet.LastLevel = Pet.Level()
+
+        --// any input wakes the pet up
+        Pet.InputConnection = UserInputService.InputBegan:Connect(function()
+            Pet.LastInput = os.clock()
+        end)
+
+        --// click (without dragging) = pet it
+        local PressPosition
+        Home.InputBegan:Connect(function(Input)
+            if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+                PressPosition = Vector2.new(Input.Position.X, Input.Position.Y)
+            end
+        end)
+        Home.InputEnded:Connect(function(Input)
+            if PressPosition and (Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch) then
+                if (Vector2.new(Input.Position.X, Input.Position.Y) - PressPosition).Magnitude < 6 then
+                    Library:PetPet()
+                end
+                PressPosition = nil
+            end
+        end)
+
+        Pet.Connection = RunService.Heartbeat:Connect(Pet.Update)
+        Pet.Bubble("hi! I'm " .. Pet.Data.Name, 2.2)
+    end
+
+    function Pet.Show(Which)
+        Pet.Sit.Visible = Which == "sit"
+        Pet.Walk.Visible = Which == "walk"
+        Pet.Sleep.Visible = Which == "sleep"
+    end
+
+    function Pet.GiveXP(Amount)
+        Pet.Data.XP = (Pet.Data.XP or 0) + Amount
+        local Level = Pet.Level()
+        if Level > (Pet.LastLevel or Level) then
+            Pet.LastLevel = Level
+            Pet.Bubble("Level " .. Level .. "!", 2.5)
+            Pet.BurstHearts()
+            Pet.BuildSprites()
+            Pet.Save()
+        end
+    end
+
+    function Pet.BurstHearts()
+        local Now = os.clock()
+        for Index, Heart in Pet.Hearts or {} do
+            Heart[2] = Now + Index * 0.08
+            Heart[3] = math.random(-14, 14)
+        end
+    end
+
+    function Pet.Update()
+        local Now = os.clock()
+        local Data = Pet.Data
+
+        --// slow needs: hunger, happiness, xp over time
+        if Now - Pet.LastTick >= 30 then
+            Pet.LastTick = Now
+            Data.Hunger = math.max(0, (Data.Hunger or 80) - 1)
+            Data.Happy = math.max(0, (Data.Happy or 80) - 1)
+            Pet.GiveXP(1)
+            Pet.Save()
+            if Data.Hunger < 30 then
+                Pet.Bubble("I'm hungry...", 2.5)
+            end
+        end
+
+        local State = Pet.State
+        if State ~= "eat" and State ~= "happy" and Now - Pet.LastInput > 40 then
+            State = "sleep"
+        elseif State == "sleep" and Now - Pet.LastInput < 1 then
+            State = "sit"
+            Pet.StateUntil = Now + 3
+            Pet.Bubble("*yawn*", 1.5)
+        end
+
+        if (State == "eat" or State == "happy") and Now > Pet.StateUntil then
+            State = "sit"
+            Pet.StateUntil = Now + 2 + math.random() * 3
+            Pet.Bowl.Visible = false
+        end
+
+        local YOffset = 0
+        if State == "sleep" then
+            Pet.Show("sleep")
+            if not Pet.BubbleLabel.Visible and math.floor(Now) % 4 == 0 then
+                Pet.Bubble("z z z", 1.5)
+            end
+        elseif State == "sit" or State == "eat" then
+            Pet.Show("sit")
+            if Now > Pet.NextBlink then
+                Pet.ShowSit(2, false)
+                if Now > Pet.NextBlink + 0.15 then
+                    Pet.ShowSit(1, false)
+                    Pet.NextBlink = Now + 2 + math.random() * 3
+                end
+            end
+            if State == "eat" then
+                YOffset = -math.floor(math.abs(math.sin(Now * 10)) * 2)
+            elseif Now > Pet.StateUntil then
+                State = "walk"
+                Pet.TargetX = math.random(20, 150)
+            end
+        elseif State == "walk" then
+            Pet.Show("walk")
+            local Direction = Pet.TargetX < Pet.X and -1 or 1
+            Pet.X += Direction * 30 * (1 / 60)
+            Pet.ShowWalk(math.floor(Now / 0.15) % 2 + 1, Direction < 0)
+            if math.abs(Pet.TargetX - Pet.X) < 2 then
+                State = "sit"
+                Pet.StateUntil = Now + 3 + math.random() * 4
+            end
+        elseif State == "happy" then
+            Pet.Show("sit")
+            Pet.ShowSit(2, false)
+            YOffset = -math.floor(math.abs(math.sin(Now * 9)) * 9)
+        end
+        Pet.State = State
+        Pet.Mover.Position = UDim2.new(0, math.floor(Pet.X), 1, -16 + YOffset)
+
+        --// bubble + hearts + name tag
+        if Pet.BubbleLabel.Visible and Now > (Pet.BubbleUntil or 0) then
+            Pet.BubbleLabel.Visible = false
+        end
+        for _, Heart in Pet.Hearts do
+            local Age = (Now - Heart[2]) / 1
+            local Alive = Age >= 0 and Age < 1
+            Heart[1].Visible = Alive
+            if Alive then
+                Heart[1].Position = UDim2.new(0, Pet.X + Heart[3], 1, -50 - Age * 40)
+            end
+        end
+        Pet.Tag.Text = Data.Name .. "  ·  Lv " .. Pet.Level()
+    end
+
+    function Library:PetPet()
+        if not Pet.Gui then
+            return
+        end
+        Pet.LastInput = os.clock()
+        Pet.Data.Happy = math.min(100, (Pet.Data.Happy or 80) + 10)
+        Pet.State = "happy"
+        Pet.StateUntil = os.clock() + 1.2
+        Pet.Bubble(Pet.Lines[math.random(#Pet.Lines)], 1.4)
+        Pet.BurstHearts()
+        Pet.GiveXP(2)
+    end
+
+    function Library:FeedPet()
+        if not Pet.Gui then
+            return
+        end
+        Pet.LastInput = os.clock()
+        Pet.Data.Hunger = math.min(100, (Pet.Data.Hunger or 80) + 35)
+        Pet.State = "eat"
+        Pet.StateUntil = os.clock() + 2.5
+        Pet.Bowl.Visible = true
+        Pet.Bubble("nom nom nom", 2.2)
+        Pet.GiveXP(3)
+        Pet.Save()
+    end
+
+    function Library:SetPetEnabled(Enabled)
+        Pet.Data.Enabled = Enabled == true
+        Pet.Save()
+        if Pet.Data.Enabled then
+            Pet.Spawn()
+        else
+            Pet.Despawn()
+        end
+    end
+
+    function Library:SetPetColor(Color)
+        if Pet.Palettes[Color] then
+            Pet.Data.Color = Color
+            Pet.Save()
+            if Pet.Gui then
+                Pet.BuildSprites()
+            end
+        end
+    end
+
+    function Library:SetPetName(Name)
+        Name = tostring(Name or ""):sub(1, 16)
+        if Name ~= "" then
+            Pet.Data.Name = Name
+            Pet.Save()
+        end
+    end
+
+    --// Groupbox:AddPetControls() -> toggle, name, colour, feed / pet buttons and a stats line
+    function ElementFuncs:AddPetControls(Info)
+        Info = Info or {}
+        self:AddToggle("PetToggle", {
+            Text = "Pixel Pet",
+            Default = Pet.Data.Enabled,
+            Callback = function(Value)
+                if Value ~= (Pet.Gui ~= nil) then
+                    Library:SetPetEnabled(Value)
+                end
+            end,
+        })
+        self:AddInput("PetName", {
+            Text = "Pet Name",
+            Default = Pet.Data.Name,
+            Placeholder = "Mochi",
+            Finished = true,
+            Callback = function(Value)
+                Library:SetPetName(Value)
+            end,
+        })
+        self:AddDropdown("PetColor", {
+            Text = "Pet Color",
+            Values = { "Black", "White", "Orange", "Gray", "Pink" },
+            Default = Pet.Data.Color,
+            Callback = function(Value)
+                Library:SetPetColor(Value)
+            end,
+        })
+        self:AddButton({ Text = "Feed", Func = function() Library:FeedPet() end })
+        self:AddButton({ Text = "Pet", Func = function() Library:PetPet() end })
+        local Stats = self:AddLabel("...")
+        local Watch = RunService.Heartbeat:Connect(function()
+            if os.clock() % 1 < 0.02 and Stats and Stats.SetText then
+                local Data = Pet.Data
+                Stats:SetText(string.format("Lv %d  ·  XP %d/%d  ·  Food %d%%  ·  Happy %d%%",
+                    Pet.Level(), (Data.XP or 0) % 25, 25, Data.Hunger or 0, Data.Happy or 0))
+            end
+        end)
+        Library:GiveSignal(Watch)
+
+        if Pet.Data.Enabled and not Pet.Gui then
+            Pet.Spawn()
+        end
+        Library:OnUnload(function()
+            Pet.Save()
+            Pet.Despawn()
+        end)
+    end
+end
+
+--// ===== Stats dashboard (Tabs.MainTab:AddStatsDashboard()) ===== \\--
+do
+    local Dash = { File = "Obsidian/stats.json", Saved = { TotalSeconds = 0, Runs = 0, BestFps = 0 } }
+
+    function Dash.Save()
+        pcall(function()
+            if writefile then
+                if makefolder and isfolder and not isfolder("Obsidian") then
+                    makefolder("Obsidian")
+                end
+                writefile(Dash.File, game:GetService("HttpService"):JSONEncode(Dash.Saved))
+            end
+        end)
+    end
+
+    --// a custom block inside a groupbox
+    function Dash.Block(Groupbox, Height, Name)
+        local Holder = New("Frame", {
+            BackgroundTransparency = 1,
+            Size = UDim2.new(1, 0, 0, Height),
+            Parent = Groupbox.Container,
+        })
+        RegisterElement(Groupbox, { Holder = Holder, Text = Name, Type = "Custom" })
+        return Holder
+    end
+
+    --// a bar graph card: title, live value, 40 bars, min / avg / max
+    function Dash.Graph(Groupbox, Title, Unit, Max, ColorFor)
+        local Holder = Dash.Block(Groupbox, 104, Title)
+        local Card = New("Frame", { BackgroundColor3 = "MainColor", Size = UDim2.fromScale(1, 1), Parent = Holder })
+        UICorner(Card)
+        UIOutline(Card)
+        MakeLabel(Card, { Position = UDim2.fromOffset(10, 6), Size = UDim2.new(0.5, 0, 0, 18), TextSize = 14, Text = "<b>" .. Title .. "</b>" })
+        local Value = MakeLabel(Card, {
+            AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 4), Size = UDim2.new(0.5, 0, 0, 20),
+            TextSize = 18, TextXAlignment = Enum.TextXAlignment.Right, Text = "--",
+        })
+        local Area = New("Frame", { BackgroundTransparency = 1, Position = UDim2.fromOffset(10, 28), Size = UDim2.new(1, -20, 0, 50), Parent = Card })
+        local Bars = {}
+        for Index = 1, 40 do
+            local Bar = New("Frame", {
+                AnchorPoint = Vector2.new(0, 1),
+                BackgroundColor3 = GoodColor,
+                BorderSizePixel = 0,
+                Position = UDim2.new((Index - 1) / 40, 0, 1, 0),
+                Size = UDim2.new(1 / 40, -2, 0, 2),
+                Parent = Area,
+            })
+            UICorner(Bar, UDim.new(0, 1))
+            Bars[Index] = Bar
+        end
+        local Summary = MakeLabel(Card, { Position = UDim2.fromOffset(10, 82), Size = UDim2.new(1, -20, 0, 16), TextSize = 12, TextTransparency = 0.35 })
+
+        local History = {}
+        return function(Sample)
+            table.insert(History, Sample)
+            if #History > 40 then
+                table.remove(History, 1)
+            end
+            local Low, High, Sum = math.huge, 0, 0
+            for _, V in History do
+                Low = math.min(Low, V)
+                High = math.max(High, V)
+                Sum += V
+            end
+            for Index, Bar in Bars do
+                local V = History[#History - (40 - Index)]
+                if V then
+                    Bar.Size = UDim2.new(1 / 40, -2, 0, math.clamp(math.floor(V / Max * 50), 2, 50))
+                    Bar.BackgroundColor3 = ColorFor(V)
+                    Bar.BackgroundTransparency = 0.1 + (1 - Index / 40) * 0.45
+                end
+            end
+            Value.Text = "<b>" .. math.floor(Sample) .. "</b> " .. Unit
+            Value.TextColor3 = ColorFor(Sample)
+            Summary.Text = string.format("min %d  ·  avg %d  ·  max %d", Low, Sum / #History, High)
+        end
+    end
+
+    function Library:_BuildStatsDashboard(Tab, Info)
+        Info = Info or {}
+        pcall(function()
+            if isfile and readfile and isfile(Dash.File) then
+                for Key, Value in game:GetService("HttpService"):JSONDecode(readfile(Dash.File)) do
+                    Dash.Saved[Key] = Value
+                end
+            end
+        end)
+        Dash.Saved.Runs = (Dash.Saved.Runs or 0) + 1
+        Dash.Save()
+
+        local Left = Tab:AddLeftGroupbox(Info.LeftTitle or "<b>Performance</b>", "activity")
+        local Right = Tab:AddRightGroupbox(Info.RightTitle or "<b>Session</b>", "clock")
+
+        local PushFps = Dash.Graph(Left, "FPS", "FPS", 75, function(V)
+            return V >= 50 and GoodColor or (V >= 30 and OkColor or BadColor)
+        end)
+        local PushPing = Dash.Graph(Left, "Ping", "MS", 250, function(V)
+            return V <= 90 and GoodColor or (V <= 180 and OkColor or BadColor)
+        end)
+
+        --// memory bar
+        local MemHolder = Dash.Block(Left, 46, "Memory")
+        local MemCard = New("Frame", { BackgroundColor3 = "MainColor", Size = UDim2.fromScale(1, 1), Parent = MemHolder })
+        UICorner(MemCard)
+        UIOutline(MemCard)
+        MakeLabel(MemCard, { Position = UDim2.fromOffset(10, 5), Size = UDim2.new(0.5, 0, 0, 16), TextSize = 14, Text = "<b>Memory</b>" })
+        local MemValue = MakeLabel(MemCard, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 5), Size = UDim2.new(0.5, 0, 0, 16), TextSize = 14, TextXAlignment = Enum.TextXAlignment.Right })
+        local MemTrack = New("Frame", { BackgroundColor3 = "BackgroundColor", Position = UDim2.fromOffset(10, 28), Size = UDim2.new(1, -20, 0, 8), Parent = MemCard })
+        UICorner(MemTrack, UDim.new(1, 0))
+        local MemFill = New("Frame", { BackgroundColor3 = "AccentColor", Size = UDim2.fromScale(0, 1), Parent = MemTrack })
+        UICorner(MemFill, UDim.new(1, 0))
+
+        --// session tiles (2 x 3)
+        local TileHolder = Dash.Block(Right, 186, "Session")
+        New("UIGridLayout", {
+            CellPadding = UDim2.fromOffset(6, 6),
+            CellSize = UDim2.new(0.5, -3, 0, 58),
+            SortOrder = Enum.SortOrder.LayoutOrder,
+            Parent = TileHolder,
+        })
+        local Tiles = {}
+        for Index, Spec in ipairs({
+            { "Session", "timer" }, { "Total Played", "hourglass" }, { "Times Run", "repeat" },
+            { "Players", "users" }, { "Server Age", "server" }, { "Best FPS", "trophy" },
+        }) do
+            local Tile = New("Frame", { BackgroundColor3 = "MainColor", LayoutOrder = Index, Parent = TileHolder })
+            UICorner(Tile)
+            UIOutline(Tile)
+            local Icon = MakeIcon(Tile, Spec[2], 14, "AccentColor")
+            Icon.Position = UDim2.fromOffset(8, 8)
+            MakeLabel(Tile, { Position = UDim2.fromOffset(26, 6), Size = UDim2.new(1, -30, 0, 16), TextSize = 12, TextTransparency = 0.35, Text = Spec[1] })
+            Tiles[Spec[1]] = MakeLabel(Tile, { Position = UDim2.fromOffset(8, 28), Size = UDim2.new(1, -16, 0, 22), TextSize = 17, Text = "--" })
+        end
+
+        --// server info + buttons
+        local InfoHolder = Dash.Block(Right, 40, "Server")
+        local GameLabel = MakeLabel(InfoHolder, { Position = UDim2.fromOffset(2, 0), Size = UDim2.new(1, -4, 0, 18), TextSize = 13, Text = "Game: ..." })
+        local JobId = tostring(game.JobId)
+        MakeLabel(InfoHolder, { Position = UDim2.fromOffset(2, 20), Size = UDim2.new(1, -4, 0, 18), TextSize = 12, TextTransparency = 0.4,
+            Text = "Server: " .. (JobId ~= "" and JobId or "studio") })
+        task.spawn(function()
+            local Name = "Unknown"
+            pcall(function()
+                Name = MarketplaceService:GetProductInfo(game.PlaceId).Name
+            end)
+            GameLabel.Text = "Game: <b>" .. Name .. "</b>"
+        end)
+        Right:AddButton({ Text = "Copy Server ID", Func = function()
+            if SetClipboard then
+                SetClipboard(JobId)
+                Library:Notify({ Title = "Copied", Description = "Server ID copied", Time = 2 })
+            end
+        end })
+
+        --// live updates once a second
+        local SessionStart = os.clock()
+        local Frames, Window = 0, os.clock()
+        local LastSave = os.clock()
+        local StatsService = game:GetService("Stats")
+        local Connection = RunService.Heartbeat:Connect(function()
+            Frames += 1
+            local Now = os.clock()
+            if Now - Window < 1 then
+                return
+            end
+            local Fps = math.floor(Frames / (Now - Window) + 0.5)
+            Frames, Window = 0, Now
+            local Ping = 0
+            pcall(function()
+                Ping = math.floor(Players.LocalPlayer:GetNetworkPing() * 1000 + 0.5)
+            end)
+            PushFps(Fps)
+            PushPing(Ping)
+
+            local Memory = 0
+            pcall(function()
+                Memory = StatsService:GetTotalMemoryUsageMb()
+            end)
+            MemValue.Text = string.format("<b>%d</b> MB", Memory)
+            MemFill.Size = UDim2.fromScale(math.clamp(Memory / 4000, 0, 1), 1)
+
+            local Session = Now - SessionStart
+            Dash.Saved.BestFps = math.max(Dash.Saved.BestFps or 0, Fps)
+            Tiles["Session"].Text = "<b>" .. TwoDigits(Session) .. "</b>"
+            Tiles["Total Played"].Text = "<b>" .. TwoDigits((Dash.Saved.TotalSeconds or 0) + Session) .. "</b>"
+            Tiles["Times Run"].Text = "<b>" .. tostring(Dash.Saved.Runs) .. "</b>"
+            Tiles["Players"].Text = "<b>" .. #Players:GetPlayers() .. "</b> / " .. tostring(Players.MaxPlayers)
+            Tiles["Server Age"].Text = "<b>" .. TwoDigits(workspace.DistributedGameTime) .. "</b>"
+            Tiles["Best FPS"].Text = "<b>" .. tostring(Dash.Saved.BestFps) .. "</b>"
+
+            if Now - LastSave > 15 then
+                Dash.Saved.TotalSeconds = (Dash.Saved.TotalSeconds or 0) + (Now - LastSave)
+                LastSave = Now
+                Dash.Save()
+            end
+        end)
+        Library:GiveSignal(Connection)
+        Library:OnUnload(function()
+            Dash.Saved.TotalSeconds = (Dash.Saved.TotalSeconds or 0) + (os.clock() - LastSave)
+            LastSave = os.clock()
+            Dash.Save()
+        end)
+
+        return { Left = Left, Right = Right }
+    end
+end
+
+end
+
 --// Shared state, so the dropdown and toggle work together even in different groupboxes
 local ActiveDecor = nil
 local KittyEnabled = false
@@ -14749,6 +16058,9 @@ end
 
 local function ApplyChosen()
     local Name = Options.ThemeDropdown and Options.ThemeDropdown.Value or "Cute"
+    if Name == "Auto (Season)" then
+        Name = SeasonTheme()
+    end
     if not KittyThemes[Name] then
         Name = "Cute"
     end
@@ -17704,6 +19016,11 @@ function Library:CreateWindow(WindowInfo)
             Tab.ProfileBox = Library:_BuildProfileBox(Tab, TabContainer, Info)
             Tab:RefreshSides()
             return Tab.ProfileBox
+        end
+
+        --// Tabs.MainTab:AddStatsDashboard() -> Performance + Session groupboxes
+        function Tab:AddStatsDashboard(Info)
+            return Library:_BuildStatsDashboard(Tab, Info)
         end
 
         function Tab:Resize(ResizeUserPanelBox: boolean?)
@@ -20984,11 +22301,17 @@ function Library:CreateWindow(WindowInfo)
         Window:SetSidebarWidth(WindowInfo.SidebarCompactWidth)
     end
     if WindowInfo.AutoShow and not Library.ActiveLoading then
-        if #Library.PopupQueue > 0 then
-            Library:_RunPopupQueue(Window, true)
-        else
-            task.spawn(Library.Toggle)
-        end
+        task.spawn(function()
+            --// animated loading screen first (turn off with Library:SetIntroEnabled(false) or Groupbox:AddIntroToggle())
+            if Library.IntroEnabled ~= false and Library.PlayIntro then
+                pcall(Library.PlayIntro, Library, { Title = WindowInfo.Title })
+            end
+            if #Library.PopupQueue > 0 then
+                Library:_RunPopupQueue(Window, true)
+            else
+                Library.Toggle()
+            end
+        end)
     end
 
     local function CreateSquareMobileButton(IconName)
@@ -21050,8 +22373,10 @@ function Library:CreateWindow(WindowInfo)
     else
         LockButton.Button.Position = UDim2.fromOffset(6, 46)
     end
-    --// The side buttons are hidden unless the window asks for them with ShowMobileButtons = true
-    if WindowInfo.ShowMobileButtons ~= true then
+    --// Toggle + lock buttons: shown on mobile (so the window can be opened/closed there), hidden on PC.
+    --// ShowMobileButtons = true forces them on, ShowMobileButtons = false forces them off.
+    local ShowSideButtons = WindowInfo.ShowMobileButtons == true or (WindowInfo.ShowMobileButtons ~= false and (Library.IsMobile == true or (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)))
+    if not ShowSideButtons then
         ToggleButton.Button.Visible = false
         LockButton.Button.Visible = false
     end
